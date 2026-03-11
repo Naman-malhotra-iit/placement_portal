@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-primary text-white rounded-3 p-4 mb-4 d-flex justify-content-between align-items-center shadow-sm" style="background: linear-gradient(135deg, var(--bs-primary), #3b2a9e);">
+    <div>
+        <h3 class="fw-bold mb-1">Welcome to Student Dashboard, {{ student.full_name }}!</h3>
+        <p class="mb-0 text-white-50">Welcome to your university placement drives, navigate stats and portal.</p>
+    </div>
+    <i class="bi bi-mortarboard fs-1 text-white-50 d-none d-md-block"></i>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h5 class="fw-bold mb-3 text-body">Job Board</h5>
+        <div class="row g-3 mb-4">
+            {% for d in drives %}
+            <div class="col-md-6">
+                <div class="card custom-card h-100 p-3">
+                    <h6 class="fw-bold mb-1 text-body">{{ d.company_ref.company_name }}</h6>
+                    <p class="small text-primary fw-semibold mb-2">Role: {{ d.job_title }}</p>
+                    <p class="text-body-secondary small mb-3" style="font-size: 0.8rem;">{{ d.job_description[:90] }}...</p>
+                    <div class="mt-auto">
+                        {% if d.id in applied_ids %}
+                            <button class="btn btn-secondary btn-sm w-100 rounded-pill" disabled>Applied</button>
+                        {% else %}
+                            <a href="/student/apply/{{ d.id }}" class="btn btn-primary btn-sm w-100 rounded-pill">Apply</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h5 class="fw-bold mb-3 text-body">Your Application History</h5>
+        <div class="card custom-card">
+            <div class="card-body p-0">
+                <table class="table align-middle mb-0">
+                    <thead class="table-secondary small">
+                        <tr><th class="ps-3">Company</th><th>Role</th><th class="text-end pe-3">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for app in my_applications %}
+                        <tr>
+                            <td class="ps-3 fw-medium text-body"><div class="bg-primary text-white rounded d-inline-flex align-items-center justify-content-center me-2" style="width: 24px; height:24px; font-size: 0.7rem;">{{ app.drive_ref.company_ref.company_name[0] }}</div> {{ app.drive_ref.company_ref.company_name }}</td>
+                            <td class="text-body-secondary small">{{ app.drive_ref.job_title }}</td>
+                            <td class="text-end pe-3">
+                                {% if app.status == 'Selected' %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2">Selected</span>
+                                {% elif app.status == 'Shortlisted' %}
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2">Shortlisted</span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary border px-2">{{ app.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <h5 class="fw-bold mb-3 text-body">Career Resource Feed</h5>
+        <div class="card custom-card bg-body-tertiary border-0 p-4">
+            <div class="mb-4">
+                <h6 class="fw-bold small text-body">Test article title for university</h6>
+                <p class="text-body-secondary small mb-1">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="#" class="small text-decoration-none">Read more</a>
+            </div>
+            <div class="mb-4">
+                <h6 class="fw-bold small text-body">Link to career prep resources</h6>
+                <p class="text-body-secondary small mb-1">Sed do eiusmod tempor incididunt ut labore.</p>
+                <a href="#" class="small text-decoration-none">Read more</a>
+            </div>
+            <div>
+                <h6 class="fw-bold small text-body">Learn how advice for upcoming interviews</h6>
+                <p class="text-body-secondary small mb-1">Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                <a href="#" class="small text-decoration-none">Read more</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

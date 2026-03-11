@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block public_content %}
+<div class="row align-items-center my-5 py-5 text-center">
+    <div class="col-md-8 mx-auto">
+        <h1 class="display-4 fw-bold mb-3 text-body">Welcome to campusConnect.</h1>
+        <p class="lead text-body-secondary mb-4 px-md-5">
+            Your Central Gateway to Campus Careers, Industry Partnerships, and Professional Development.
+        </p>
+        <div class="d-flex gap-3 justify-content-center mb-5">
+            <a href="/login" class="btn btn-primary rounded-pill px-5 py-2 fs-5 shadow-sm">Login</a>
+            <a href="/register" class="btn btn-outline-secondary text-body rounded-pill px-5 py-2 fs-5">Register</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5 pb-5">
+    <div class="col-12 text-center mb-3">
+        <h3 class="fw-bold text-body">Empowering the Campus Ecosystem</h3>
+        <p class="text-body-secondary">A unified platform bridging the gap between talent and opportunity.</p>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card custom-card h-100 p-4 text-center border-0 shadow-sm transition-hover">
+            <div class="mb-3">
+                <i class="bi bi-mortarboard-fill fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold text-body">For Students</h5>
+            <p class="text-body-secondary small mb-0">
+                Jumpstart your career. Discover verified placement drives, apply to top organizations with a single click, and track your application status in real-time from submission to selection.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card custom-card h-100 p-4 text-center border-0 shadow-sm transition-hover">
+            <div class="mb-3">
+                <i class="bi bi-buildings-fill fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold text-body">For Companies</h5>
+            <p class="text-body-secondary small mb-0">
+                Streamline your campus hiring. Post detailed recruitment drives, manage a centralized talent pool, and seamlessly shortlist or select candidates directly through your secure dashboard.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card custom-card h-100 p-4 text-center border-0 shadow-sm transition-hover">
+            <div class="mb-3">
+                <i class="bi bi-universal-access-circle fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold text-body">Universal Accessibility</h5>
+            <p class="text-body-secondary small mb-0">
+                Designed for everyone. Featuring native light and dark mode integration, responsive mobile-first layouts, and clear semantic structures to ensure a seamless experience on any device.
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .transition-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    }
+</style>
+{% endblock %}

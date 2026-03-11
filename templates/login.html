@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block public_content %}
+<div class="position-absolute top-0 start-0 w-100 h-100 z-n1" style="background: radial-gradient(circle at center, rgba(94, 72, 232, 0.05) 0%, transparent 70%);"></div>
+
+<div class="d-flex justify-content-end mt-3">
+    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2">System Status: Active</span>
+</div>
+
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card custom-card p-4 p-md-5 shadow-lg text-center border-0">
+            <div class="mb-4">
+                <i class="bi bi-pie-chart-fill fs-1 text-primary"></i>
+            </div>
+            
+            <form method="POST" action="/login" class="text-start">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-body-secondary">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter Username" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-body-secondary">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 mb-3 rounded-3 fw-semibold shadow-sm">Login</button>
+            </form>
+            
+            <a href="#" class="text-body-secondary small text-decoration-none d-block mb-4">Forgot Password?</a>
+            <p class="text-body-secondary small mb-0 px-3">For initial setup, please refer to the University IT Guide.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

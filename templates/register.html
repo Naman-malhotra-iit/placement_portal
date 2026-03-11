@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block public_content %}
+<div class="row justify-content-center my-5">
+    <div class="col-lg-9">
+        <div class="card custom-card overflow-hidden border-0 shadow">
+            <div class="row g-0">
+                <div class="col-md-5 text-white p-5 d-flex flex-column justify-content-center" style="background-color: var(--bs-primary);">
+                    <h3 class="fw-bold mb-4 text-white">Registration Guide</h3>
+                    <h6 class="text-uppercase text-white-50 fw-bold mb-3 small">Steps to Register</h6>
+                    <div class="mb-3">
+                        <div class="fw-bold"><i class="bi bi-1-circle-fill text-white me-2"></i>Verification</div>
+                        <p class="small text-white-50 ms-4">Verification, your account creation and role verification.</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="fw-bold"><i class="bi bi-2-circle-fill text-white me-2"></i>Profile Completion</div>
+                        <p class="small text-white-50 ms-4">Complete your core profile to activate your dashboard.</p>
+                    </div>
+                    
+                    <h6 class="text-uppercase text-white-50 fw-bold mb-3 small mt-4">Benefits of Joining</h6>
+                    <div class="mb-2"><i class="bi bi-check-circle-fill text-white me-2"></i> Exclusive Job Access</div>
+                    <div class="mb-4"><i class="bi bi-check-circle-fill text-white me-2"></i> Alumni Network Access</div>
+                </div>
+                
+                <div class="col-md-7 p-5 bg-body">
+                    <h3 class="fw-bold mb-4 text-body">Register</h3>
+                    <form method="POST" action="/register">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-body">Username</label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-body">Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-body">Full Name (as per ID)</label>
+                            <input type="text" name="name" class="form-control" placeholder="Full Name (or Company Name)" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-body">Contact Info (Company Only)</label>
+                            <input type="text" name="contact" class="form-control">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold d-block text-body">Role</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="role" value="student" id="roleStudent" checked>
+                                <label class="form-check-label text-body" for="roleStudent">I am a Student</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="role" value="company" id="roleCompany">
+                                <label class="form-check-label text-body" for="roleCompany">I am a Company</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-semibold">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

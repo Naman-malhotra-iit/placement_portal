@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card custom-card p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <p class="text-body-secondary small mb-0 fw-bold">Total Students</p>
+                <h3 class="fw-bold mb-0 text-body">{{ stats.students }}</h3>
+            </div>
+            <div class="bg-primary-subtle text-primary p-2 rounded"><i class="bi bi-graph-up"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card custom-card p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <p class="text-body-secondary small mb-0 fw-bold">Total Companies</p>
+                <h3 class="fw-bold mb-0 text-body">{{ stats.companies }}</h3>
+            </div>
+            <div class="bg-primary-subtle text-primary p-2 rounded"><i class="bi bi-buildings"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card custom-card p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <p class="text-body-secondary small mb-0 fw-bold">Pending Drives</p>
+                <h3 class="fw-bold mb-0 text-warning">{{ stats.drives }}</h3>
+            </div>
+            <div class="bg-warning text-dark bg-opacity-25 p-2 rounded"><i class="bi bi-bar-chart-fill"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card custom-card p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <p class="text-body-secondary small mb-0 fw-bold">Applications</p>
+                <h3 class="fw-bold mb-0 text-body">{{ stats.applications }}</h3>
+            </div>
+            <div class="bg-success text-success bg-opacity-25 p-2 rounded"><i class="bi bi-activity"></i></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card custom-card h-100">
+            <div class="card-header bg-transparent fw-bold py-3 text-body">Pending Companies</div>
+            <div class="card-body p-0">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-secondary small"><tr><th class="ps-3">Company</th><th class="text-end pe-3">Action</th></tr></thead>
+                    <tbody>
+                        {% for c in companies %}
+                        <tr>
+                            <td class="ps-3 fw-medium text-body">
+                                {{ c.company_name }}
+                                {% if c.is_approved %}<span class="badge bg-success-subtle text-success ms-2">Approved</span>{% endif %}
+                            </td>
+                            <td class="text-end pe-3">
+                                <a href="/admin/approve_company/{{ c.id }}" class="btn btn-sm {% if c.is_approved %}btn-outline-danger{% else %}btn-success{% endif %} rounded-pill px-3">
+                                    {% if c.is_approved %}Revoke{% else %}Approve{% endif %}
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card custom-card h-100">
+            <div class="card-header bg-transparent fw-bold py-3 text-body">Pending Drives</div>
+            <div class="card-body p-0">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-secondary small"><tr><th class="ps-3">Role</th><th class="text-end pe-3">Action</th></tr></thead>
+                    <tbody>
+                        {% for d in drives %}
+                        <tr>
+                            <td class="ps-3 fw-medium text-body">
+                                {{ d.job_title }} <span class="text-body-secondary small d-block">{{ d.company_ref.company_name }}</span>
+                            </td>
+                            <td class="text-end pe-3">
+                                <a href="/admin/approve_drive/{{ d.id }}" class="btn btn-sm {% if d.is_approved %}btn-outline-danger{% else %}btn-success{% endif %} rounded-pill px-3">
+                                    {% if d.is_approved %}Revoke{% else %}Approve{% endif %}
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card custom-card">
+    <div class="card-header bg-transparent fw-bold py-3 d-flex justify-content-between align-items-center text-body">
+        <span>Users</span>
+        <input type="text" class="form-control form-control-sm w-auto" placeholder="Search...">
+    </div>
+    <div class="card-body p-0">
+        <table class="table align-middle mb-0">
+            <thead class="table-secondary small">
+                <tr><th class="ps-3">User</th><th>Role</th><th>Status</th><th class="text-end pe-3">Action</th></tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td class="ps-3 text-body"><div class="d-flex align-items-center"><i class="bi bi-person-circle fs-4 me-2 text-body-secondary"></i> <span class="fw-medium">{{ u.username }}</span></div></td>
+                    <td><span class="badge bg-secondary-subtle text-secondary">{{ u.role }}</span></td>
+                    <td>{% if u.is_active_account %}<span class="text-success small fw-bold">● Active</span>{% else %}<span class="text-danger small fw-bold">● Suspended</span>{% endif %}</td>
+                    <td class="text-end pe-3"><a href="/admin/toggle_user/{{ u.id }}" class="btn btn-sm btn-outline-danger rounded-pill px-3">Deactivate</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
